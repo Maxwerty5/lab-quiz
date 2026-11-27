@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matt Andrew P. Alcoriza | BSIT 1-5 • PLM Portfolio</title>
+
+  <!-- Tailwind CSS CDN for responsive grid, flexbox, and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: '#111111',
+            accent: '#525252',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CSS3 CUSTOM PROPERTIES & STRICT MONOCHROME THEME SYSTEM (STATIC / NO MOTION)
+       Demonstrates how CSS controls visual presentation & layout instantaneously
+       ========================================================================== */
+    :root {
+      --bg-body: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --text-main: #0a0a0a;
+      --text-muted: #525252;
+      --border-color: rgba(10, 10, 10, 0.14);
+      --dot-color: rgba(10, 10, 10, 0.12);
+      --accent-glow: rgba(0, 0, 0, 0.12);
+    }
+
+    html.dark {
+      --bg-body: #050505;
+      --bg-card: rgba(14, 14, 14, 0.88);
+      --text-main: #fafafa;
+      --text-muted: #a3a3a3;
+      --border-color: rgba(255, 255, 255, 0.15);
+      --dot-color: rgba(255, 255, 255, 0.11);
+      --accent-glow: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Monochrome Dot Matrix Background */
+    .bg-dot-pattern {
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+
+    /* Crisp Monochrome Card Surface */
+    .surface-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+    }
+
+    .surface-card:hover {
+      border-color: var(--text-main);
+      box-shadow: 0 12px 28px -10px var(--accent-glow);
+    }
+
+    /* Portrait Monochrome Grayscale Filter */
+    .portrait-bw {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    .portrait-bw:hover {
+      filter: grayscale(100%) contrast(1.16);
+    }
+
+    .portrait-color-mode {
+      filter: grayscale(0%) contrast(1.02) !important;
+    }
+
+    /* Live Tech Triad Demo - HTML Wireframe Toggle Class */
+    .triad-wireframe-active * {
+      outline: 1.5px dashed currentColor !important;
+      background-color: rgba(128, 128, 128, 0.08) !important;
+    }
+
+    /* Custom Monochrome Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-body);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #525252;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a3a3a3;
+    }
+  </style>
+</head>
+
+<body class="bg-dot-pattern font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- ========================================================================
+       1. STICKY TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 w-full surface-card border-x-0 border-t-0">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main Navigation">
+      <!-- Brand Logo / Monogram -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 flex items-center justify-center font-mono font-bold text-base border border-neutral-800 dark:border-neutral-200">
+          MA
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm sm:text-base tracking-tight leading-none">MATT.DEV</span>
+          <span class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400 mt-1">BSIT 1-5 • PLM</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#home" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">Home</a>
+        <a href="#about" data-nav="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white">About</a>
+        <a href="#education" data-nav="education" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white">Education</a>
+        <a href="#skills" data-nav="skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white">Skills</a>
+        <a href="#hobbies" data-nav="hobbies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white">Hobbies</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white">Contact</a>
+      </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm sm:text-base tracking-tight leading-none">MATT.DEV</span>
+          <span class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400 mt-1">BSIT 1-5 • PLM</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#home" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 transition-colors">Home</a>
+        <a href="#about" data-nav="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">About</a>
+        <a href="#education" data-nav="education" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">Education</a>
+        <a href="#skills" data-nav="skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">Skills</a>
+        <a href="#hobbies" data-nav="hobbies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">Hobbies</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors">Contact</a>
+      </div>
+
+      <!-- Right Action Buttons: Monochrome Theme Toggle & Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle Monochrome Light or Dark Theme"
+          class="px-3 h-10 rounded-xl surface-card flex items-center justify-center gap-2 text-neutral-900 dark:text-neutral-100 text-xs font-mono font-semibold cursor-pointer">
+          <i id="themeIcon" class="fa-solid fa-sun text-sm"></i>
+          <span id="themeLabel" class="hidden sm:inline">LIGHT</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+          class="md:hidden w-10 h-10 rounded-xl surface-card flex items-center justify-center text-neutral-900 dark:text-neutral-100 cursor-pointer">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-neutral-200 dark:border-neutral-800 px-4 pt-3 pb-5 space-y-1.5 surface-card">
+      <a href="#home" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">Home</a>
+      <a href="#about" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60">About Me</a>
+      <a href="#education" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60">Education</a>
+      <a href="#skills" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60">Skills & Tech Triad</a>
+      <a href="#hobbies" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60">Hobbies & Interests</a>
+      <a href="#contact" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION (Strict Monochrome + Uploaded Portrait download.jpg)
+         ====================================================================== -->
+    <section id="home" class="relative py-14 sm:py-24 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card text-xs font-mono font-medium text-neutral-800 dark:text-neutral-200">
+              <span class="w-2 h-2 rounded-full bg-neutral-950 dark:bg-white"></span>
+              <span>PORTFOLIO • BSIT 1-5 @ PLM</span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="font-mono text-sm text-neutral-500 dark:text-neutral-400">Hi there, I'm</p>
+              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                Matt Andrew P. <span class="underline decoration-2 underline-offset-8 decoration-neutral-400 dark:decoration-neutral-600">Alcoriza</span>
+              </h1>
+              <div class="h-9 sm:h-11 flex items-center pt-1">
+                <span class="font-mono text-base sm:text-xl font-semibold text-neutral-800 dark:text-neutral-200">
+                  &gt; <span id="typedSubtitle">BSIT 1-5 Student at PLM • Web Developer</span>
+                </span>
+              </div>
+            </div>
+
+            <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl">
+              I am a <strong class="font-semibold text-neutral-950 dark:text-white">19-year-old</strong> first-year <strong class="font-semibold text-neutral-950 dark:text-white">BS Information Technology (BSIT 1-5)</strong> student at <strong class="font-semibold text-neutral-950 dark:text-white">Pamantasan ng Lungsod ng Maynila</strong>. I design and build clean, responsive web experiences by uniting semantic HTML structure, minimalist monochrome CSS styling, and interactive JavaScript logic.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+              <a href="#about"
+                class="px-6 py-3.5 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold text-sm sm:text-base shadow-lg inline-flex items-center gap-2">
+                <span>Explore My Profile</span>
+                <i class="fa-solid fa-arrow-down text-xs"></i>
+              </a>
+              <a href="#contact"
+                class="px-6 py-3.5 rounded-xl surface-card font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Get In Touch</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Profile Summary Card with Portrait (download.jpg) -->
+          <div class="lg:col-span-5">
+            <div class="surface-card rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+              <!-- Top Code Window Header -->
+              <div class="flex items-center justify-between pb-4 mb-6 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-neutral-900 dark:bg-neutral-100"></span>
+                  <span class="w-3 h-3 rounded-full bg-neutral-500"></span>
+                  <span class="w-3 h-3 rounded-full border border-neutral-500"></span>
+                </div>
+                <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">matt_alcoriza.jpg</span>
+              </div>
+
+              <!-- Editorial Framed Portrait Image -->
+              <div class="flex flex-col items-center text-center">
+                <div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl p-1.5 bg-neutral-950 dark:bg-white shadow-lg mb-4 group">
+                  <div class="w-full h-full rounded-xl overflow-hidden bg-neutral-200 dark:bg-neutral-900 relative">
+                    <img
+                      id="heroPortraitImg"
+                      src="download.jpg"
+                      alt="Portrait of Matt Andrew P. Alcoriza"
+                      onerror="this.onerror=null; this.src='https://placehold.co/400x400/111111/ffffff?text=Matt+Alcoriza';"
+                      class="w-full h-full object-cover object-top portrait-bw"
+                    />
+                  </div>
+                  <!-- Interactive B&W / Original Photo Filter Pill -->
+                  <button
+                    id="togglePhotoFilterBtn"
+                    type="button"
+                    title="Toggle Grayscale / Original Photo"
+                    class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-[10px] font-mono font-bold tracking-wider uppercase border border-neutral-400 dark:border-neutral-700 shadow cursor-pointer whitespace-nowrap"
+                  >
+                    B&amp;W Filter: ON
+                  </button>
+                </div>
+
+                <h2 class="text-xl font-bold tracking-tight mt-2">Matt Andrew P. Alcoriza</h2>
+                <p class="text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-1">Pamantasan ng Lungsod ng Maynila</p>
+              </div>
+
+              <!-- Quick Info Badges Grid -->
+              <div class="grid grid-cols-3 gap-2.5 mt-6">
+                <div class="rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-3 text-center">
+                  <span class="block text-[11px] font-mono text-neutral-500 dark:text-neutral-400">AGE</span>
+                  <span class="font-bold text-sm sm:text-base">19 yrs</span>
+                </div>
+                <div class="rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-3 text-center">
+                  <span class="block text-[11px] font-mono text-neutral-500 dark:text-neutral-400">BLOCK</span>
+                  <span class="font-bold text-sm sm:text-base">BSIT 1-5</span>
+                </div>
+                <div class="rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-3 text-center">
+                  <span class="block text-[11px] font-mono text-neutral-500 dark:text-neutral-400">CITY</span>
+                  <span class="font-bold text-sm sm:text-base">Manila</span>
+                </div>
+              </div>
+
+              <!-- Live Status Footer inside Card -->
+              <div class="mt-5 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400 font-mono">
+                <span><i class="fa-solid fa-location-dot mr-1.5"></i>Intramuros, Manila</span>
+                <span>● Active Student</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ABOUT ME SECTION (With Interactive Tab Switcher & Portrait Card)
+         ====================================================================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">01. Personal Profile</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">About Me</h2>
+          <p class="text-neutral-600 dark:text-neutral-400 mt-3 text-sm sm:text-base">
+            Get to know my background, academic focus, and passion for web development.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-3xl p-6 sm:p-10 shadow-lg">
+          <!-- Interactive Tab Controls -->
+          <div class="flex flex-wrap gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-5 mb-7" role="tablist" aria-label="About Me Tabs">
+            <button type="button" role="tab" aria-selected="true" data-tab="overview"
+              class="about-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-sm cursor-pointer">
+              <i class="fa-regular fa-user mr-2"></i>Overview
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="personal"
+              class="about-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer">
+              <i class="fa-regular fa-id-card mr-2"></i>Personal Info
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="goals"
+              class="about-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer">
+              <i class="fa-solid fa-bullseye mr-2"></i>Goals & Vision
+            </button>
+          </div>
+
+          <!-- Tab Content Panels (Dynamically toggled via JavaScript) -->
+          <div id="tab-overview" class="about-tab-panel space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <!-- Portrait Thumbnail Column -->
+              <div class="lg:col-span-4 flex flex-col items-center">
+                <div class="w-full max-w-[240px] aspect-square rounded-2xl overflow-hidden border-2 border-neutral-950 dark:border-white shadow-md">
+                  <img
+                    src="download.jpg"
+                    alt="Matt Andrew P. Alcoriza"
+                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/111111/ffffff?text=Matt+Alcoriza';"
+                    class="w-full h-full object-cover object-top portrait-bw"
+                  />
+                </div>
+                <span class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 mt-2.5">MATT ANDREW P. ALCORIZA • 19</span>
+              </div>
+
+              <!-- Narrative & Highlights -->
+              <div class="lg:col-span-8 space-y-5">
+                <div class="space-y-3 text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  <h3 class="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white">
+                    Hello! I'm Matt Andrew P. Alcoriza, a 19-year-old IT student in Manila.
+                  </h3>
+                  <p>
+                    Currently pursuing my <strong class="text-neutral-950 dark:text-white">Bachelor of Science in Information Technology (Block BSIT 1-5)</strong> at <strong class="text-neutral-950 dark:text-white">Pamantasan ng Lungsod ng Maynila (PLM)</strong>, I am deeply fascinated by how software and web technologies turn ideas into functional digital experiences.
+                  </p>
+                  <p>
+                    Through my coursework and hands-on practice, I focus on mastering core web standards—<span class="font-mono text-xs px-2 py-0.5 rounded border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900">HTML5</span> for clean semantic architecture, <span class="font-mono text-xs px-2 py-0.5 rounded border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900">CSS3</span> for responsive monochrome layouts, and <span class="font-mono text-xs px-2 py-0.5 rounded border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900">JavaScript</span> for dynamic interactivity.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                    <i class="fa-solid fa-graduation-cap text-xl mb-1.5"></i>
+                    <div class="font-bold text-base">BSIT 1-5</div>
+                    <div class="text-[11px] text-neutral-500 dark:text-neutral-400">1st Year College</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                    <i class="fa-solid fa-landmark text-xl mb-1.5"></i>
+                    <div class="font-bold text-base">PLM</div>
+                    <div class="text-[11px] text-neutral-500 dark:text-neutral-400">Intramuros Campus</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                    <i class="fa-solid fa-code text-xl mb-1.5"></i>
+                    <div class="font-bold text-base">Web Dev</div>
+                    <div class="text-[11px] text-neutral-500 dark:text-neutral-400">HTML • CSS • JS</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                    <i class="fa-solid fa-cake-candles text-xl mb-1.5"></i>
+                    <div class="font-bold text-base">19 Years</div>
+                    <div class="text-[11px] text-neutral-500 dark:text-neutral-400">Manila, PH</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-personal" class="about-tab-panel hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">FULL NAME</span>
+                <span class="font-semibold text-base mt-1 block">Matt Andrew P. Alcoriza</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">AGE</span>
+                <span class="font-semibold text-base mt-1 block">19 Years Old</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">PROGRAM & BLOCK</span>
+                <span class="font-semibold text-base mt-1 block">BSIT 1-5</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 sm:col-span-2">
+                <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">UNIVERSITY</span>
+                <span class="font-semibold text-base mt-1 block">Pamantasan ng Lungsod ng Maynila (PLM)</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">LOCATION</span>
+                <span class="font-semibold text-base mt-1 block">Manila, Metro Manila, Philippines</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-goals" class="about-tab-panel hidden space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border-l-4 border-neutral-950 dark:border-white">
+                <h4 class="font-bold text-base mb-1.5">1. Master Full-Stack Foundations</h4>
+                <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                  Build a strong command of frontend web technologies (HTML, CSS, JavaScript) alongside backend logic and databases throughout my BSIT journey at PLM.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border-l-4 border-neutral-600 dark:border-neutral-400">
+                <h4 class="font-bold text-base mb-1.5">2. Build Impactful Student Projects</h4>
+                <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                  Collaborate with BSIT 1-5 classmates to create accessible web apps that solve everyday campus and community challenges.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border-l-4 border-neutral-400 dark:border-neutral-600">
+                <h4 class="font-bold text-base mb-1.5">3. Continuous Growth & Discipline</h4>
+                <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                  Balance academic excellence at Pamantasan ng Lungsod ng Maynila with personal fitness, clean UI craft, and lifelong curiosity.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. EDUCATIONAL BACKGROUND SECTION (Interactive Timeline)
+         ====================================================================== -->
+    <section id="education" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">02. Academic Journey</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Educational Background</h2>
+          <p class="text-neutral-600 dark:text-neutral-400 mt-3 text-sm sm:text-base">
+            Click any milestone below to inspect coursework and academic highlights.
+          </p>
+        </div>
+
+        <!-- Vertical Monochrome Timeline -->
+        <div class="relative max-w-3xl mx-auto pl-6 sm:pl-8 border-l-2 border-neutral-300 dark:border-neutral-700 space-y-8">
+          
+          <!-- Timeline Item 1: PLM -->
+          <article class="relative surface-card rounded-2xl p-6 cursor-pointer group" onclick="toggleEduDetails('edu-plm')">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-neutral-950 dark:bg-white ring-4 ring-neutral-500/20"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">
+                Present • College (1st Year)
+              </span>
+              <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400">Intramuros, Manila</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold group-hover:underline">
+              Pamantasan ng Lungsod ng Maynila (PLM)
+            </h3>
+            <p class="text-sm font-medium text-neutral-700 dark:text-neutral-300 mt-1">
+              Bachelor of Science in Information Technology — <span class="font-mono font-bold">Block BSIT 1-5</span>
+            </p>
+            <div id="edu-plm" class="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800 text-sm text-neutral-600 dark:text-neutral-300 space-y-2">
+              <p>Focusing on Information Technology fundamentals, computer programming, discrete structures, and interactive web systems development.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">Web Development (HTML/CSS/JS)</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">Computer Programming</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">BSIT 1-5</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Timeline Item 2: Senior High School -->
+          <article class="relative surface-card rounded-2xl p-6 cursor-pointer group" onclick="toggleEduDetails('edu-shs')">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-neutral-600 dark:bg-neutral-400 ring-4 ring-neutral-500/20"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900">
+                Senior High School
+              </span>
+              <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
+                <span>Click to expand</span>
+                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold group-hover:underline">
+              Senior High School Graduate
+            </h3>
+            <p class="text-sm font-medium text-neutral-700 dark:text-neutral-300 mt-1">
+              Pre-University Track • Information & Communications Technology / STEM Foundations
+            </p>
+            <div id="edu-shs" class="hidden mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800 text-sm text-neutral-600 dark:text-neutral-300">
+              <p>Developed analytical problem-solving skills, research writing discipline, and foundational computer literacy that prepared me for BSIT at PLM.</p>
+            </div>
+          </article>
+
+          <!-- Timeline Item 3: Junior High School -->
+          <article class="relative surface-card rounded-2xl p-6 cursor-pointer group" onclick="toggleEduDetails('edu-jhs')">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-neutral-400 dark:bg-neutral-600 ring-4 ring-neutral-500/20"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900">
+                Junior High School
+              </span>
+              <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
+                <span>Click to expand</span>
+                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold group-hover:underline">
+              Secondary Education Completer
+            </h3>
+            <p class="text-sm font-medium text-neutral-700 dark:text-neutral-300 mt-1">
+              Manila, Philippines
+            </p>
+            <div id="edu-jhs" class="hidden mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800 text-sm text-neutral-600 dark:text-neutral-300">
+              <p>Discovered an early curiosity for computers, digital graphics, and how everyday websites and apps are built.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SKILLS & INTERACTIVE "HTML + CSS + JS TRIAD" LAB
+         ====================================================================== -->
+    <section id="skills" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">03. Capabilities & Web Triad</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Skills & Web Technologies</h2>
+          <p class="text-neutral-600 dark:text-neutral-400 mt-3 text-sm sm:text-base">
+            Filter my technical and personal skills, or test the interactive sandbox below to see how HTML, CSS, and JavaScript collaborate in real time.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Skill Category Filters">
+          <button type="button" data-filter="all" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-sm cursor-pointer">
+            All Skills
+          </button>
+          <button type="button" data-filter="web" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold surface-card text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer">
+            Frontend & Web
+          </button>
+          <button type="button" data-filter="programming" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold surface-card text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer">
+            Programming & Tools
+          </button>
+          <button type="button" data-filter="soft" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold surface-card text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer">
+            Soft Skills
+          </button>
+        </div>
+
+        <!-- Skills Cards Grid (Strict Monochrome Bars) -->
+        <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+          <!-- HTML5 -->
+          <div data-category="web" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg">
+                  <i class="fa-brands fa-html5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base">HTML5</h3>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400">Structure & Semantics</span>
+                </div>
+              </div>
+              <span class="font-mono text-sm font-bold">92%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-3">
+              <div class="h-full rounded-full bg-neutral-950 dark:bg-white" style="width: 92%"></div>
+            </div>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Semantic tags (<code class="font-mono">&lt;header&gt;</code>, <code class="font-mono">&lt;section&gt;</code>, <code class="font-mono">&lt;article&gt;</code>), accessible forms, and clean DOM hierarchy.
+            </p>
+          </div>
+
+          <!-- CSS3 -->
+          <div data-category="web" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg">
+                  <i class="fa-brands fa-css3-alt"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base">CSS3 & Tailwind</h3>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400">Layout & Visual Design</span>
+                </div>
+              </div>
+              <span class="font-mono text-sm font-bold">88%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-3">
+              <div class="h-full rounded-full bg-neutral-950 dark:bg-white" style="width: 88%"></div>
+            </div>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Responsive Flexbox & CSS Grid layouts, custom CSS variables for light/dark themes, and crisp monochrome contrast.
+            </p>
+          </div>
+
+          <!-- JavaScript -->
+          <div data-category="web" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg">
+                  <i class="fa-brands fa-js"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base">JavaScript (ES6+)</h3>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400">Logic & Interactivity</span>
+                </div>
+              </div>
+              <span class="font-mono text-sm font-bold">84%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-3">
+              <div class="h-full rounded-full bg-neutral-950 dark:bg-white" style="width: 84%"></div>
+            </div>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              DOM manipulation, event listeners, dynamic filtering, form validation, and state persistence via <code class="font-mono">localStorage</code>.
+            </p>
+          </div>
+
+          <!-- Programming Fundamentals -->
+          <div data-category="programming" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-terminal"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base">Programming Logic</h3>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400">C / Python Fundamentals</span>
+                </div>
+              </div>
+              <span class="font-mono text-sm font-bold">80%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-3">
+              <div class="h-full rounded-full bg-neutral-800 dark:bg-neutral-200" style="width: 80%"></div>
+            </div>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Algorithmic thinking, control structures, arrays, functions, and debugging practiced in BSIT 1-5 coursework.
+            </p>
+          </div>
+
+          <!-- UI Prototyping & Design -->
+          <div data-category="programming" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base">UI & Graphic Design</h3>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400">Canva & Figma Basics</span>
+                </div>
+              </div>
+              <span class="font-mono text-sm font-bold">85%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-3">
+              <div class="h-full rounded-full bg-neutral-800 dark:bg-neutral-200" style="width: 85%"></div>
+            </div>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Wireframing clean user interfaces, selecting high-contrast monochrome palettes, and crafting visual assets.
+            </p>
+          </div>
+
+          <!-- Collaboration & Communication -->
+          <div data-category="soft" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base">Teamwork & Adaptability</h3>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400">BSIT 1-5 Collaboration</span>
+                </div>
+              </div>
+              <span class="font-mono text-sm font-bold">90%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden mb-3">
+              <div class="h-full rounded-full bg-neutral-800 dark:bg-neutral-200" style="width: 90%"></div>
+            </div>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Effective peer communication, time management, and eager problem-solving in group academic projects.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE DEMO: HOW HTML + CSS + JAVASCRIPT WORK TOGETHER -->
+        <div class="surface-card rounded-3xl p-6 sm:p-8 border border-neutral-300 dark:border-neutral-700 shadow-xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-neutral-600 dark:text-neutral-300">
+                <i class="fa-solid fa-flask"></i> INTERACTIVE WEB TRIAD SANDBOX
+              </span>
+              <h3 class="text-xl sm:text-2xl font-bold mt-1">How HTML, CSS, and JavaScript Work Together</h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+                Toggle each layer below to inspect how structure (HTML), monochrome styling (CSS), and behavior (JS) power this live card.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="toggleHtmlLayerBtn" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border border-neutral-400 dark:border-neutral-600 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 cursor-pointer">
+                <i class="fa-brands fa-html5 mr-1"></i> Toggle HTML Outlines
+              </button>
+              <button id="cycleCssAccentBtn" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border border-neutral-400 dark:border-neutral-600 bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 cursor-pointer">
+                <i class="fa-brands fa-css3-alt mr-1"></i> Switch CSS Contrast
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+            <!-- Live Preview Box -->
+            <div id="triadPreviewStage" class="lg:col-span-6 rounded-2xl p-6 bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono uppercase tracking-wider text-neutral-500">Live Component Output</span>
+                <span id="triadAccentBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">Style: Obsidian Contrast</span>
+              </div>
+              <h4 class="text-lg font-bold">Matt's Interactive Study Counter</h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+                HTML provides the heading & buttons, CSS styles the monochrome layout & badge, and JavaScript updates the state on click.
+              </p>
+              <div class="flex items-center gap-3 mt-5">
+                <button id="triadDecrementBtn" type="button"
+                  class="w-10 h-10 rounded-xl bg-neutral-200 dark:bg-neutral-800 font-bold hover:opacity-80 cursor-pointer">-</button>
+                <div class="px-5 py-2 rounded-xl bg-white dark:bg-black font-mono font-bold text-lg border border-neutral-300 dark:border-neutral-700">
+                  <span id="triadCounterValue">1</span> <span class="text-xs font-normal text-neutral-500">hrs coded</span>
+                </div>
+                <button id="triadIncrementBtn" type="button"
+                  class="w-10 h-10 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-bold hover:opacity-90 cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <!-- Architectural Explanation -->
+            <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <strong class="font-mono">1. HTML5 (The Skeleton):</strong>
+                <span class="text-neutral-700 dark:text-neutral-300"> Defines the semantic elements—headings, portrait image, paragraphs, buttons, and data containers.</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <strong class="font-mono">2. CSS3 (The Skin & Layout):</strong>
+                <span class="text-neutral-700 dark:text-neutral-300"> Controls pure black-and-white contrast, grayscale portrait filters, and responsive grids.</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <strong class="font-mono">3. JavaScript (The Brain):</strong>
+                <span class="text-neutral-700 dark:text-neutral-300"> Listens to click events, validates inputs, and dynamically updates the DOM instantaneously.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. HOBBIES & INTERESTS SECTION (With Interactive Detail Modal)
+         ====================================================================== -->
+    <section id="hobbies" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">04. Beyond The Classroom</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Hobbies & Interests</h2>
+          <p class="text-neutral-600 dark:text-neutral-400 mt-3 text-sm sm:text-base">
+            What keeps me energized, creative, and balanced outside my BSIT 1-5 classes at PLM. Click any card to read more.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Hobby 1 -->
+          <button type="button" onclick="openHobbyModal(0)"
+            class="surface-card rounded-2xl p-6 text-left group cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <h3 class="font-bold text-lg group-hover:underline">Web Tinkering</h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
+                Experimenting with interactive UI layouts, CSS grids, and mini JavaScript projects.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-800 dark:text-neutral-200 mt-4">
+              <span>Inspect Hobby</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Hobby 2 -->
+          <button type="button" onclick="openHobbyModal(1)"
+            class="surface-card rounded-2xl p-6 text-left group cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-person-running"></i>
+              </div>
+              <h3 class="font-bold text-lg group-hover:underline">Running & Fitness</h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
+                Staying active through regular jogs and workouts to clear my mind and build endurance.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-800 dark:text-neutral-200 mt-4">
+              <span>Inspect Hobby</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Hobby 3 -->
+          <button type="button" onclick="openHobbyModal(2)"
+            class="surface-card rounded-2xl p-6 text-left group cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <h3 class="font-bold text-lg group-hover:underline">Strategy & Gaming</h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
+                Playing competitive and cooperative games that sharpen quick decision-making and teamwork.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-800 dark:text-neutral-200 mt-4">
+              <span>Inspect Hobby</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Hobby 4 -->
+          <button type="button" onclick="openHobbyModal(3)"
+            class="surface-card rounded-2xl p-6 text-left group cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-headphones"></i>
+              </div>
+              <h3 class="font-bold text-lg group-hover:underline">Music & Tech Podcasts</h3>
+              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
+                Listening to chill lo-fi beats while coding and keeping up with emerging tech trends.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-800 dark:text-neutral-200 mt-4">
+              <span>Inspect Hobby</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONTACT SECTION (One-Click Copy & Validated Interactive Form)
+         ====================================================================== -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">05. Let's Connect</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Contact Details</h2>
+          <p class="text-neutral-600 dark:text-neutral-400 mt-3 text-sm sm:text-base">
+            Have a question, project idea, or want to connect with a fellow PLM BSIT student? Reach out anytime!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Contact Info Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="surface-card rounded-2xl p-5 flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">EMAIL ADDRESS</span>
+                  <span id="emailText" class="font-semibold text-sm sm:text-base break-all">matt.alcoriza.bsit@plm.edu.ph</span>
+                </div>
+              </div>
+              <button type="button" onclick="copyText('matt.alcoriza.bsit@plm.edu.ph', 'Email address')"
+                title="Copy Email"
+                class="px-3 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 text-xs font-mono shrink-0 cursor-pointer">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <div>
+                <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">UNIVERSITY & BLOCK</span>
+                <span class="font-semibold text-sm sm:text-base block">Pamantasan ng Lungsod ng Maynila</span>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400">BSIT 1-5 • General Luna cor. Muralla St., Intramuros, Manila</span>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-brands fa-github"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">GITHUB HANDLE</span>
+                  <span class="font-semibold text-sm sm:text-base">@mattalcoriza-dev</span>
+                </div>
+              </div>
+              <button type="button" onclick="copyText('@mattalcoriza-dev', 'GitHub handle')"
+                title="Copy Handle"
+                class="px-3 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 text-xs font-mono shrink-0 cursor-pointer">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" novalidate class="surface-card rounded-3xl p-6 sm:p-8 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-mono font-semibold mb-1.5">YOUR NAME *</label>
+                  <input id="senderName" type="text" required placeholder="Juan Dela Cruz"
+                    class="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 focus:outline-none focus:border-neutral-950 dark:focus:border-white text-sm" />
+                  <p id="nameError" class="hidden text-xs font-mono font-semibold text-neutral-900 dark:text-neutral-200 mt-1">! Please enter your name.</p>
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-mono font-semibold mb-1.5">YOUR EMAIL *</label>
+                  <input id="senderEmail" type="email" required placeholder="juan@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 focus:outline-none focus:border-neutral-950 dark:focus:border-white text-sm" />
+                  <p id="emailError" class="hidden text-xs font-mono font-semibold text-neutral-900 dark:text-neutral-200 mt-1">! Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="messageSubject" class="block text-xs font-mono font-semibold mb-1.5">SUBJECT</label>
+                <input id="messageSubject" type="text" placeholder="Project Collaboration / Hello Matt!"
+                  class="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 focus:outline-none focus:border-neutral-950 dark:focus:border-white text-sm" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="messageBody" class="block text-xs font-mono font-semibold">MESSAGE *</label>
+                  <span id="charCounter" class="text-xs font-mono text-neutral-500">0 / 300</span>
+                </div>
+                <textarea id="messageBody" rows="4" maxlength="300" required placeholder="Write your message for Matt Andrew P. Alcoriza..."
+                  class="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 focus:outline-none focus:border-neutral-950 dark:focus:border-white text-sm resize-none"></textarea>
+                <p id="messageError" class="hidden text-xs font-mono font-semibold text-neutral-900 dark:text-neutral-200 mt-1">! Please write at least 10 characters.</p>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3.5 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 font-semibold text-sm sm:text-base shadow-lg hover:opacity-90 flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Send Message</span>
+              </button>
+
+              <!-- Form Confirmation Banner (Hidden until valid submission) -->
+              <div id="formSuccessBanner" class="hidden p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-950 dark:border-white text-sm flex items-center gap-3">
+                <i class="fa-solid fa-circle-check text-lg"></i>
+                <div>
+                  <strong class="block">Message Sent Successfully!</strong>
+                  <span class="text-xs text-neutral-600 dark:text-neutral-400">Thank you for reaching out to Matt Andrew P. Alcoriza.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-neutral-200 dark:border-neutral-800 py-10 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-sm">Matt Andrew P. Alcoriza</p>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+          19 • BSIT 1-5 • Pamantasan ng Lungsod ng Maynila • Built with HTML5, CSS3 & JavaScript
+        </p>
+      </div>
+      <a href="#home"
+        class="px-4 py-2 rounded-xl surface-card text-xs font-mono font-semibold hover:bg-neutral-950 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 inline-flex items-center gap-2">
+        <span>Back to Top</span>
+        <i class="fa-solid fa-arrow-up"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       HOBBY DETAIL MODAL (Accessible Monochrome Dialog)
+       ======================================================================== -->
+  <div id="hobbyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalHobbyTitle">
+    <div class="surface-card rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+      <button type="button" onclick="closeHobbyModal()" aria-label="Close Modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center hover:opacity-75 cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalHobbyIcon" class="w-12 h-12 rounded-2xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center text-xl mb-4"></div>
+      <h3 id="modalHobbyTitle" class="text-xl font-bold">Hobby Title</h3>
+      <span id="modalHobbyTag" class="inline-block font-mono text-xs text-neutral-500 dark:text-neutral-400 mt-1">Category</span>
+      <p id="modalHobbyDesc" class="text-sm text-neutral-600 dark:text-neutral-300 mt-4 leading-relaxed"></p>
+      <div class="mt-6 flex justify-end">
+        <button type="button" onclick="closeHobbyModal()"
+          class="px-5 py-2.5 rounded-xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-sm font-semibold hover:opacity-90 cursor-pointer">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING TOAST NOTIFICATION (Instant Show/Hide - No Transition)
+       ======================================================================== -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 pointer-events-none">
+    <div class="px-4 py-3 rounded-2xl bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs sm:text-sm font-medium shadow-xl border border-neutral-700 dark:border-neutral-300 flex items-center gap-2.5">
+      <i class="fa-solid fa-circle-check"></i>
+      <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT (ES6+): INTERACTIVITY, DOM MANIPULATION & STATE LOGIC
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. MONOCHROME THEME TOGGLE (Pure Black Dark Mode / Pure White Light Mode)
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          htmlEl.classList.add('dark');
+          themeIcon.className = 'fa-solid fa-sun text-sm';
+          themeLabel.textContent = 'LIGHT';
+        } else {
+          htmlEl.classList.remove('dark');
+          themeIcon.className = 'fa-solid fa-moon text-sm';
+          themeLabel.textContent = 'DARK';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('matt-portfolio-theme') || 'dark';
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        localStorage.setItem('matt-portfolio-theme', nextTheme);
+      });
+
+      /* ----------------------------------------------------------------------
+         1B. HERO PORTRAIT GRAYSCALE / ORIGINAL FILTER TOGGLE
+         ---------------------------------------------------------------------- */
+      const heroPortraitImg = document.getElementById('heroPortraitImg');
+      const togglePhotoFilterBtn = document.getElementById('togglePhotoFilterBtn');
+      let isBwFilterOn = true;
+
+      togglePhotoFilterBtn.addEventListener('click', () => {
+        isBwFilterOn = !isBwFilterOn;
+        heroPortraitImg.classList.toggle('portrait-color-mode', !isBwFilterOn);
+        togglePhotoFilterBtn.textContent = isBwFilterOn ? 'B&W FILTER: ON' : 'B&W FILTER: OFF';
+        showToast(isBwFilterOn ? 'Monochrome B&W filter applied.' : 'Original portrait colors shown.');
+      });
+
+      /* ----------------------------------------------------------------------
+         2. MOBILE HAMBURGER NAVIGATION MENU
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. ABOUT ME INTERACTIVE TABS
+         ---------------------------------------------------------------------- */
+      const tabButtons = document.querySelectorAll('.about-tab-btn');
+      const tabPanels = document.querySelectorAll('.about-tab-panel');
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+
+          tabButtons.forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            b.className = 'about-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer';
+          });
+
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'about-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-sm cursor-pointer';
+
+          tabPanels.forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. SKILLS CATEGORY FILTERING
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.skill-filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(b => {
+            b.className = 'skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold surface-card text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white cursor-pointer';
+          });
+          btn.className = 'skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-sm cursor-pointer';
+
+          skillCards.forEach(card => {
+            const match = category === 'all' || card.getAttribute('data-category') === category;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. INTERACTIVE WEB TRIAD SANDBOX (Monochrome HTML + CSS + JS Demo)
+         ---------------------------------------------------------------------- */
+      const previewStage = document.getElementById('triadPreviewStage');
+      const toggleHtmlLayerBtn = document.getElementById('toggleHtmlLayerBtn');
+      const cycleCssAccentBtn = document.getElementById('cycleCssAccentBtn');
+      const triadAccentBadge = document.getElementById('triadAccentBadge');
+      const triadCounterValue = document.getElementById('triadCounterValue');
+      const triadIncrementBtn = document.getElementById('triadIncrementBtn');
+      const triadDecrementBtn = document.getElementById('triadDecrementBtn');
+
+      let studyHours = 1;
+      const accentThemes = [
+        { name: 'Obsidian Contrast', badgeClass: 'bg-neutral-950 text-white dark:bg-white dark:text-neutral-950', btnClass: 'bg-neutral-950 text-white dark:bg-white dark:text-neutral-950' },
+        { name: 'Slate Graphite', badgeClass: 'bg-neutral-600 text-white', btnClass: 'bg-neutral-600 text-white' },
+        { name: 'Inverted Outline', badgeClass: 'border border-neutral-950 dark:border-white bg-transparent text-neutral-950 dark:text-white', btnClass: 'border border-neutral-950 dark:border-white bg-transparent text-neutral-950 dark:text-white' }
+      ];
+      let accentIndex = 0;
+
+      toggleHtmlLayerBtn.addEventListener('click', () => {
+        const active = previewStage.classList.toggle('triad-wireframe-active');
+        showToast(active ? 'HTML DOM outlines enabled!' : 'HTML DOM outlines hidden.');
+      });
+
+      cycleCssAccentBtn.addEventListener('click', () => {
+        accentIndex = (accentIndex + 1) % accentThemes.length;
+        const theme = accentThemes[accentIndex];
+        triadAccentBadge.textContent = `Style: ${theme.name}`;
+        triadAccentBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-mono ${theme.badgeClass}`;
+        triadIncrementBtn.className = `w-10 h-10 rounded-xl font-bold hover:opacity-90 cursor-pointer ${theme.btnClass}`;
+      });
+
+      triadIncrementBtn.addEventListener('click', () => {
+        studyHours++;
+        triadCounterValue.textContent = studyHours;
+      });
+
+      triadDecrementBtn.addEventListener('click', () => {
+        if (studyHours > 0) {
+          studyHours--;
+          triadCounterValue.textContent = studyHours;
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. ACTIVE NAVIGATION LINK HIGHLIGHT ON SCROLL
+         ---------------------------------------------------------------------- */
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let currentId = 'home';
+        sections.forEach(sec => {
+          if (window.scrollY >= sec.offsetTop - 140) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          const isMatch = link.getAttribute('data-nav') === currentId;
+          link.className = isMatch
+            ? 'nav-link px-3.5 py-2 rounded-xl text-sm font-semibold bg-neutral-950 text-white dark:bg-white dark:text-neutral-950'
+            : 'nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white';
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. CONTACT FORM REAL-TIME CHARACTER COUNTER & VALIDATION
+         ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const senderName = document.getElementById('senderName');
+      const senderEmail = document.getElementById('senderEmail');
+      const messageBody = document.getElementById('messageBody');
+      const charCounter = document.getElementById('charCounter');
+      const formSuccessBanner = document.getElementById('formSuccessBanner');
+
+      messageBody.addEventListener('input', () => {
+        charCounter.textContent = `${messageBody.value.length} / 300`;
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        const nameOk = senderName.value.trim().length >= 2;
+        document.getElementById('nameError').classList.toggle('hidden', nameOk);
+        if (!nameOk) valid = false;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const emailOk = emailRegex.test(senderEmail.value.trim());
+        document.getElementById('emailError').classList.toggle('hidden', emailOk);
+        if (!emailOk) valid = false;
+
+        const msgOk = messageBody.value.trim().length >= 10;
+        document.getElementById('messageError').classList.toggle('hidden', msgOk);
+        if (!msgOk) valid = false;
+
+        if (valid) {
+          formSuccessBanner.classList.remove('hidden');
+          showToast('Message delivered to Matt!');
+          contactForm.reset();
+          charCounter.textContent = '0 / 300';
+        }
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       GLOBAL HELPER FUNCTIONS (Timeline Toggle, Hobby Modal, Copy & Toast)
+       ------------------------------------------------------------------------ */
+    function toggleEduDetails(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    const hobbiesData = [
+      {
+        title: 'Web Tinkering & Coding',
+        tag: 'Frontend Exploration',
+        icon: 'fa-solid fa-laptop-code',
+        desc: 'Outside of regular BSIT 1-5 assignments at PLM, I enjoy building small websites, testing responsive CSS layouts, and practicing interactive JavaScript features.'
+      },
+      {
+        title: 'Running & Physical Fitness',
+        tag: 'Health & Discipline',
+        icon: 'fa-solid fa-person-running',
+        desc: 'Running keeps my mind sharp and helps balance screen time. Setting distance and pace goals teaches the same consistency needed in programming.'
+      },
+      {
+        title: 'Strategy & Gaming',
+        tag: 'Problem Solving & Fun',
+        icon: 'fa-solid fa-gamepad',
+        desc: 'Playing team-based and strategy games with friends is my favorite way to unwind while sharpening communication and adaptability.'
+      },
+      {
+        title: 'Music & Tech Podcasts',
+        tag: 'Focus & Curiosity',
+        icon: 'fa-solid fa-headphones',
+        desc: 'Whether studying for PLM exams or coding a new layout, instrumental playlists and developer stories keep me inspired.'
+      }
+    ];
+
+    function openHobbyModal(index) {
+      const item = hobbiesData[index];
+      if (!item) return;
+      document.getElementById('modalHobbyTitle').textContent = item.title;
+      document.getElementById('modalHobbyTag').textContent = item.tag;
+      document.getElementById('modalHobbyDesc').textContent = item.desc;
+      document.getElementById('modalHobbyIcon').innerHTML = `<i class="${item.icon}"></i>`;
+      const modal = document.getElementById('hobbyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHobbyModal() {
+      const modal = document.getElementById('hobbyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on Escape key or backdrop click
+    document.getElementById('hobbyModal').addEventListener('click', (e) => {
+      if (e.target.id === 'hobbyModal') closeHobbyModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeHobbyModal();
+    });
+
+    function copyText(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`${label} copied to clipboard!`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
